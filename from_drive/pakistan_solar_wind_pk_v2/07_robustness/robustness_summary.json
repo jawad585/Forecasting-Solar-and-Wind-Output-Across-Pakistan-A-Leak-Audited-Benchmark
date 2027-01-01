@@ -1,0 +1,433 @@
+{
+ "smoke_test": false,
+ "n_grids": 325,
+ "config": {
+  "seeds_main": [
+   42,
+   43,
+   44
+  ],
+  "seeds_spatial": [
+   42
+  ],
+  "seeds_block": [
+   42
+  ],
+  "seeds_rolling": [
+   42
+  ],
+  "xgb_seeds": [
+   42,
+   43,
+   44
+  ],
+  "xgb_trials": 6,
+  "xgb_cap": 3000,
+  "epochs": 12,
+  "samples_per_epoch": 800000,
+  "n_boot": 2000,
+  "boot_block_hours": 168
+ },
+ "package_versions": {
+  "torch": "2.11.0+cu130",
+  "xgboost": "3.4.1",
+  "pandas": "2.2.3",
+  "numpy": "2.1.3",
+  "pvlib": "0.16.1",
+  "windpowerlib": "0.2.2"
+ },
+ "results": {
+  "xgb_best_params": {
+   "solar": {
+    "max_depth": 6,
+    "learning_rate": 0.03,
+    "min_child_weight": 1,
+    "subsample": 0.9,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 20
+   },
+   "wind": {
+    "max_depth": 10,
+    "learning_rate": 0.05,
+    "min_child_weight": 50,
+    "subsample": 0.9,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 5
+   }
+  },
+  "A_main_table": {
+   "Persistence (value at origin)": {
+    "solar RMSE": "16.49",
+    "solar MAE": "6.81",
+    "solar R2": "0.9181",
+    "wind RMSE": "980,557",
+    "wind MAE": "595,958",
+    "wind R2": "0.4685"
+   },
+   "XGBoost, default (1 seed)": {
+    "solar RMSE": "13.55",
+    "solar MAE": "6.51",
+    "solar R2": "0.9447",
+    "wind RMSE": "547,314",
+    "wind MAE": "337,761",
+    "wind R2": "0.8344"
+   },
+   "XGBoost, tuned (3 seeds)": {
+    "solar RMSE": "13.59 \u00b1 0.02",
+    "solar MAE": "6.26 \u00b1 0.06",
+    "solar R2": "0.9444 \u00b1 0.0002",
+    "wind RMSE": "543,230 \u00b1 1,561",
+    "wind MAE": "334,438 \u00b1 504",
+    "wind R2": "0.8369 \u00b1 0.0009"
+   },
+   "LSTM joint + embedding (3 seeds)": {
+    "solar RMSE": "13.10 \u00b1 0.09",
+    "solar MAE": "6.10 \u00b1 0.11",
+    "solar R2": "0.9483 \u00b1 0.0007",
+    "wind RMSE": "515,515 \u00b1 2,107",
+    "wind MAE": "309,231 \u00b1 5,591",
+    "wind R2": "0.8531 \u00b1 0.0012"
+   },
+   "LSTM joint, no spatial info": {
+    "solar RMSE": "13.14 \u00b1 0.05",
+    "solar MAE": "6.12 \u00b1 0.06",
+    "solar R2": "0.9480 \u00b1 0.0004",
+    "wind RMSE": "520,336 \u00b1 2,785",
+    "wind MAE": "312,781 \u00b1 5,415",
+    "wind R2": "0.8503 \u00b1 0.0016"
+   },
+   "LSTM joint + lat/lon": {
+    "solar RMSE": "13.13 \u00b1 0.09",
+    "solar MAE": "6.11 \u00b1 0.10",
+    "solar R2": "0.9481 \u00b1 0.0007",
+    "wind RMSE": "518,785 \u00b1 3,069",
+    "wind MAE": "310,584 \u00b1 4,846",
+    "wind R2": "0.8512 \u00b1 0.0018"
+   },
+   "LSTM single-task (embedding)": {
+    "solar RMSE": "13.20 \u00b1 0.09",
+    "solar MAE": "6.07 \u00b1 0.08",
+    "solar R2": "0.9476 \u00b1 0.0007",
+    "wind RMSE": "514,137 \u00b1 2,116",
+    "wind MAE": "305,253 \u00b1 548",
+    "wind R2": "0.8539 \u00b1 0.0012"
+   }
+  },
+  "A_pairs": {
+   "solar: joint_emb vs persistence": {
+    "rel_rmse_diff": -0.20572203722547222,
+    "ci_low": -0.2353504289531056,
+    "ci_high": -0.16520482173810627,
+    "share_a_better": 1.0,
+    "n_hours": 2160
+   },
+   "solar: joint_emb vs xgb_tuned": {
+    "rel_rmse_diff": -0.03624438646895467,
+    "ci_low": -0.050158244625167096,
+    "ci_high": -0.008102208054425443,
+    "share_a_better": 0.998,
+    "n_hours": 2160
+   },
+   "solar: joint_emb vs xgb_default": {
+    "rel_rmse_diff": -0.033497323103584664,
+    "ci_low": -0.04432175589470883,
+    "ci_high": -0.009203836107505685,
+    "share_a_better": 0.9995,
+    "n_hours": 2160
+   },
+   "solar: joint_emb vs single": {
+    "rel_rmse_diff": -0.007466096485859719,
+    "ci_low": -0.01304779278340736,
+    "ci_high": -0.001388804866308355,
+    "share_a_better": 0.9895,
+    "n_hours": 2160
+   },
+   "solar: joint_emb vs joint_none": {
+    "rel_rmse_diff": -0.003054451427575988,
+    "ci_low": -0.007904751880276695,
+    "ci_high": 0.00016386684377761248,
+    "share_a_better": 0.972,
+    "n_hours": 2160
+   },
+   "solar: joint_emb vs joint_coords": {
+    "rel_rmse_diff": -0.0020803854904360986,
+    "ci_low": -0.0071040177858135625,
+    "ci_high": 0.004194011470694625,
+    "share_a_better": 0.7325,
+    "n_hours": 2160
+   },
+   "solar: joint_coords vs joint_none": {
+    "rel_rmse_diff": -0.0009760965943319544,
+    "ci_low": -0.005558912195810664,
+    "ci_high": 0.0006703448695123019,
+    "share_a_better": 0.922,
+    "n_hours": 2160
+   },
+   "solar: xgb_tuned vs xgb_default": {
+    "rel_rmse_diff": 0.002850373400477668,
+    "ci_low": -0.004827484089459227,
+    "ci_high": 0.008008449781331863,
+    "share_a_better": 0.3235,
+    "n_hours": 2160
+   },
+   "wind: joint_emb vs persistence": {
+    "rel_rmse_diff": -0.4742603476459796,
+    "ci_low": -0.4971877193674902,
+    "ci_high": -0.45436427036105775,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   },
+   "wind: joint_emb vs xgb_tuned": {
+    "rel_rmse_diff": -0.051016191866076754,
+    "ci_low": -0.06087146844211588,
+    "ci_high": -0.04285976151069492,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   },
+   "wind: joint_emb vs xgb_default": {
+    "rel_rmse_diff": -0.05809619800747956,
+    "ci_low": -0.06803093365750823,
+    "ci_high": -0.04962441191388224,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   },
+   "wind: joint_emb vs single": {
+    "rel_rmse_diff": 0.0026788127788064386,
+    "ci_low": -0.0018699732580855942,
+    "ci_high": 0.007556902920281799,
+    "share_a_better": 0.1205,
+    "n_hours": 2181
+   },
+   "wind: joint_emb vs joint_none": {
+    "rel_rmse_diff": -0.009269726248659738,
+    "ci_low": -0.01215234652152886,
+    "ci_high": -0.006422874779255565,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   },
+   "wind: joint_emb vs joint_coords": {
+    "rel_rmse_diff": -0.0063103175838743475,
+    "ci_low": -0.009550101860108429,
+    "ci_high": -0.0034120813985396518,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   },
+   "wind: joint_coords vs joint_none": {
+    "rel_rmse_diff": -0.002978202065648583,
+    "ci_low": -0.0059289014679236775,
+    "ci_high": 2.387356949331494e-05,
+    "share_a_better": 0.9735,
+    "n_hours": 2181
+   },
+   "wind: xgb_tuned vs xgb_default": {
+    "rel_rmse_diff": -0.007460618485498616,
+    "ci_low": -0.009095624586688736,
+    "ci_high": -0.006070836448965503,
+    "share_a_better": 1.0,
+    "n_hours": 2181
+   }
+  },
+  "B1": {
+   "LSTM joint + embedding (mean emb.)": {
+    "model": "LSTM joint + embedding (mean emb.)",
+    "solar all-cell model": "13.54",
+    "solar trained-without": "13.67",
+    "solar cost": "+1.0%",
+    "wind all-cell model": "508,139",
+    "wind trained-without": "521,700",
+    "wind cost": "+2.7%"
+   },
+   "LSTM joint + embedding (raw emb.)": {
+    "model": "LSTM joint + embedding (raw emb.)",
+    "solar all-cell model": "13.54",
+    "solar trained-without": "13.78",
+    "solar cost": "+1.8%",
+    "wind all-cell model": "508,139",
+    "wind trained-without": "529,536",
+    "wind cost": "+4.2%"
+   },
+   "LSTM joint, no spatial info": {
+    "model": "LSTM joint, no spatial info",
+    "solar all-cell model": "13.50",
+    "solar trained-without": "13.51",
+    "solar cost": "+0.1%",
+    "wind all-cell model": "509,409",
+    "wind trained-without": "505,891",
+    "wind cost": "-0.7%"
+   },
+   "LSTM joint + lat/lon": {
+    "model": "LSTM joint + lat/lon",
+    "solar all-cell model": "13.64",
+    "solar trained-without": "13.46",
+    "solar cost": "-1.3%",
+    "wind all-cell model": "507,838",
+    "wind trained-without": "504,977",
+    "wind cost": "-0.6%"
+   },
+   "XGBoost tuned (lat/lon features)": {
+    "model": "XGBoost tuned (lat/lon features)",
+    "solar all-cell model": "14.07",
+    "solar trained-without": "14.08",
+    "solar cost": "+0.1%",
+    "wind all-cell model": "532,759",
+    "wind trained-without": "538,434",
+    "wind cost": "+1.1%"
+   }
+  },
+  "B2_pooled": {
+   "LSTM joint, no spatial info": {
+    "model": "LSTM joint, no spatial info",
+    "solar all-cell": "13.17",
+    "solar block-holdout": "14.16",
+    "solar cost": "+7.5%",
+    "solar R2 block": "0.9397",
+    "wind all-cell": "518,439",
+    "wind block-holdout": "589,558",
+    "wind cost": "+13.7%",
+    "wind R2 block": "0.8079"
+   },
+   "LSTM joint + lat/lon": {
+    "model": "LSTM joint + lat/lon",
+    "solar all-cell": "13.23",
+    "solar block-holdout": "14.01",
+    "solar cost": "+5.9%",
+    "solar R2 block": "0.9409",
+    "wind all-cell": "516,049",
+    "wind block-holdout": "643,083",
+    "wind cost": "+24.6%",
+    "wind R2 block": "0.7714"
+   },
+   "XGBoost tuned (lat/lon features)": {
+    "model": "XGBoost tuned (lat/lon features)",
+    "solar all-cell": "13.57",
+    "solar block-holdout": "13.93",
+    "solar cost": "+2.6%",
+    "solar R2 block": "0.9416",
+    "wind all-cell": "542,413",
+    "wind block-holdout": "697,242",
+    "wind cost": "+28.5%",
+    "wind R2 block": "0.7313"
+   }
+  },
+  "B2_blocks": {
+   "NW": [
+    "LSTM joint, no spatial info: solar 14.63 (-0.6%), wind 594,802 (+4.0%)",
+    "LSTM joint + lat/lon: solar 14.80 (-0.2%), wind 606,561 (+6.0%)",
+    "XGBoost tuned: solar 15.57 (+2.1%), wind 648,895 (+8.9%)"
+   ],
+   "NE": [
+    "LSTM joint, no spatial info: solar 18.25 (+7.9%), wind 495,649 (+6.0%)",
+    "LSTM joint + lat/lon: solar 18.14 (+6.7%), wind 644,799 (+39.2%)",
+    "XGBoost tuned: solar 17.94 (+2.3%), wind 638,233 (+33.0%)"
+   ],
+   "SW": [
+    "LSTM joint, no spatial info: solar 11.13 (+11.2%), wind 671,659 (+22.0%)",
+    "LSTM joint + lat/lon: solar 10.77 (+8.2%), wind 674,756 (+23.0%)",
+    "XGBoost tuned: solar 10.65 (+4.5%), wind 780,044 (+35.0%)"
+   ],
+   "SE": [
+    "LSTM joint, no spatial info: solar 9.54 (-1.5%), wind 566,195 (+6.1%)",
+    "LSTM joint + lat/lon: solar 9.68 (-2.3%), wind 563,071 (+5.6%)",
+    "XGBoost tuned: solar 9.89 (+0.4%), wind 614,114 (+7.4%)"
+   ]
+  },
+  "C_rolling": {
+   "solar W1 Q3-2025": {
+    "persistence_rmse": 14.907723854598647,
+    "xgb_rmse": 12.860267715466192,
+    "lstm_rmse": 13.156825364704542,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": 0.023059990336108838,
+     "ci_low": 0.0030432506433423546,
+     "ci_high": 0.04967110137392687,
+     "share_a_better": 0.0125,
+     "n_hours": 2184
+    }
+   },
+   "solar W2 Q4-2025": {
+    "persistence_rmse": 15.94733354801634,
+    "xgb_rmse": 14.598834749721405,
+    "lstm_rmse": 14.291845030683676,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.02102837139406355,
+     "ci_low": -0.05075228264088571,
+     "ci_high": -0.00394162646562426,
+     "share_a_better": 0.99,
+     "n_hours": 2184
+    }
+   },
+   "solar W3 Q1-2026": {
+    "persistence_rmse": 25.514363700204743,
+    "xgb_rmse": 21.28156954248448,
+    "lstm_rmse": 21.08768303618038,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.009110536039975026,
+     "ci_low": -0.023842075835518277,
+     "ci_high": 0.013365891442218029,
+     "share_a_better": 0.7285,
+     "n_hours": 2136
+    }
+   },
+   "solar W4 Q2-2026 (main)": {
+    "persistence_rmse": 16.49360530529095,
+    "xgb_rmse": 13.571002835709404,
+    "lstm_rmse": 13.123413846705521,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.032981275917656316,
+     "ci_low": -0.0506804763314697,
+     "ci_high": -0.00016755932999283618,
+     "share_a_better": 0.976,
+     "n_hours": 2160
+    }
+   },
+   "wind W1 Q3-2025": {
+    "persistence_rmse": 757232.2763475168,
+    "xgb_rmse": 397047.8759178272,
+    "lstm_rmse": 368991.8757952573,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.07066150412645766,
+     "ci_low": -0.08029102172967693,
+     "ci_high": -0.056521014318537906,
+     "share_a_better": 1.0,
+     "n_hours": 2205
+    }
+   },
+   "wind W2 Q4-2025": {
+    "persistence_rmse": 784944.7999814544,
+    "xgb_rmse": 388714.6378513154,
+    "lstm_rmse": 367848.12665791495,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.053680796042934964,
+     "ci_low": -0.0653297769357785,
+     "ci_high": -0.044238555409654844,
+     "share_a_better": 1.0,
+     "n_hours": 2205
+    }
+   },
+   "wind W3 Q1-2026": {
+    "persistence_rmse": 887217.2577076077,
+    "xgb_rmse": 492429.88388127583,
+    "lstm_rmse": 474663.01006191026,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.036080007328816444,
+     "ci_low": -0.057708677210114315,
+     "ci_high": -0.020642062737959273,
+     "share_a_better": 1.0,
+     "n_hours": 2157
+    }
+   },
+   "wind W4 Q2-2026 (main)": {
+    "persistence_rmse": 980556.7811776118,
+    "xgb_rmse": 542413.4241657146,
+    "lstm_rmse": 516759.78614705696,
+    "lstm_vs_xgb": {
+     "rel_rmse_diff": -0.047295359730659015,
+     "ci_low": -0.0574310748030199,
+     "ci_high": -0.03875067466228229,
+     "share_a_better": 1.0,
+     "n_hours": 2181
+    }
+   }
+  }
+ }
+}

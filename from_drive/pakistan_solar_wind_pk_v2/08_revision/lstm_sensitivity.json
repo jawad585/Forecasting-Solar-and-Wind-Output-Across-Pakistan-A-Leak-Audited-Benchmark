@@ -1,0 +1,22 @@
+{
+ "paper (128, drop .2, lr 1e-3)": {
+  "val_score": 0.29108449118019997,
+  "minutes": 1.6022146979967753,
+  "parameters": 232274
+ },
+ "wide (256)": {
+  "val_score": 0.28111673834605316,
+  "minutes": 6.146938987572988,
+  "parameters": 849746
+ },
+ "small (64, lr 2e-3)": {
+  "val_score": 0.291210349610904,
+  "minutes": 0.8849852760632833,
+  "parameters": 70994
+ },
+ "low dropout, lr 5e-4": {
+  "val_score": 0.30040643255967237,
+  "minutes": 1.8523917992909749,
+  "parameters": 232274
+ }
+}
